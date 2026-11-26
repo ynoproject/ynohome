@@ -1,47 +1,74 @@
 @font-face {
   font-family: 'PGothic';
-  src: url('fonts/ms-pgothic.woff2') format('woff2'),
-       url('fonts/ms-pgothic.woff') format('woff');
+  src: local("MS PGothic"),
+    url('fonts/ms-pgothic.woff2') format('woff2'),
+    url('fonts/ms-pgothic.woff') format('woff');
+}
+
+:root {
+  background-color: black;
+  /* This is a hack to fix Chrome Lighthouse. If it is set to exactly zero
+   * then the analyzer bugs out and refuses to see an LCP element and dies.
+   */
+  --fade-in-opacity: 0.001;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: var(--fade-in-opacity);
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes logo-animation {
+  from {
+    opacity: var(--fade-in-opacity);
+    transform: translateY(120px)
+  }
+
+  to {
+    opacity: 1;
+    transform: 0
+  }
 }
 
 html {
   font-family: 'MS PGothic', 'PGothic';
   font-size: 24px;
   color: rgba(194, 146, 200, 1) !important;
-  height: 100%;
 }
 
 body {
-  margin: 0;
+  animation: fade-in 0.5s ease forwards;
+  background: url("https://ynoproject.net/images/bg.png");
+  background-size: cover;
+  background-attachment: fixed;
+  background-position-x: center;
   background-color: black;
-}
-
-body > svg {
-  display: block;
-}
-
-#nexus {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges; 
+  margin: 0;
+  min-height: 100vh;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  min-height: 100vh;
   overflow-x: hidden;
-  image-rendering: pixelated;
-  image-rendering: crisp-edges;
 }
 
-#siteLogo {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  backface-visibility: hidden;
-  transform: translateZ(0) scale(1, 1);
+body>svg {
+  display: block;
 }
 
-#siteLogo img {
+#logo {
+  animation: logo-animation 0.75s ease-in-out forwards;
+  display: block;
+  margin: 0 auto;
   height: 130px;
-  margin: auto;
   padding: 64px 0;
+  image-rendering: pixelated;
 }
 
 #eventTimeDisplay {
@@ -226,8 +253,9 @@ label {
 
 /* Safari only */
 @media not all and (min-resolution:.001dpcm) {
-   /* Don't use text background on Safari since it doesn't repeat properly */
-   label {
+
+  /* Don't use text background on Safari since it doesn't repeat properly */
+  label {
     -webkit-text-fill-color: unset;
     background-image: none !important;
   }
