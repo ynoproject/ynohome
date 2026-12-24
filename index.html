@@ -42,7 +42,7 @@
       </svg>
     </a>
   </div>
-  <template>
+  <template id="playerCountTemplate">
     <svg viewBox="0 0 18 18" xmlns="http://www.w3.org/2000/svg" width="24" height="24">
       <path d="M 9 4 A 1 1 90 0 0 9 9 A 1 1 90 0 0 9 4 M 5 17 C 5 12 6 10 9 10 C 12 10 13 12 13 17 Q 9 19 5 17 M 5 0 A 1 1 90 0 0 5 5 A 1 1 90 0 0 5 0 M 1 13 C 1 8 2 6 5 6 C 5.375 6 5.5 6 6.25 6.125 C 6 7.75 7.5 9.25 8.75 9.25 Q 8.875 9.5 8.875 9.75 C 7.125 9.75 5.25 10.75 5 13.875 Q 2.625 13.875 1 13 M 13 0 A 1 1 90 0 1 13 5 A 1 1 90 0 1 13 0 M 17 13 C 17 8 16 6 13 6 C 12.625 6 12.5 6 11.75 6.125 C 12 7.75 10.5 9.25 9.25 9.25 Q 9.125 9.5 9.125 9.75 C 10.875 9.75 12.75 10.75 13 13.875 Q 15.375 13.875 17 13" />
     </svg>
@@ -113,6 +113,7 @@
     const nexus = document.getElementById('nexus');
     const doorTemplate = document.getElementById("doorTemplate");
     const doorsContainer = document.getElementById('doors');
+    const playerCountTemplate = document.getElementById("playerCountTemplate");
 
     const eventConfig = {
       targetUTC: Date.UTC(2026, 11, 27, 0, 0),
@@ -168,7 +169,7 @@
 
       fetchAndUpdatePlayerCount(door.dataset.gameId, playerCountLabel);
 
-      playerCountContainer.appendChild(document.getElementsByTagName('template')[1].content.cloneNode(true));
+      playerCountContainer.appendChild(playerCountTemplate.content.cloneNode(true));
       playerCountContainer.appendChild(playerCountLabel);
 
       door.onclick = function () {
