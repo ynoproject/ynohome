@@ -74,13 +74,6 @@
       </filter>
     </defs>
   </svg>
-  <svg id="zoom" xmlns="http://www.w3.org/2000/svg">
-    <rect id="bg" width="100%" height="100%" fill="black" mask="url(#zoomMask)" />
-    <mask id="zoomMask">
-      <rect id="maskBg" width="100%" height="100%" fill="black" />
-      <circle id="circle" fill="black" />
-    </mask>
-  </svg>
   <script>
     const gameIds = [
       'yume',
@@ -194,14 +187,6 @@
         .catch(err => console.error(err));
     }
 
-    window.onresize = function () { setTimeout(onResize, 0); };
-
-    function onResize() {
-      document.getElementById('zoom').style.height = document.body.offsetHeight;
-    }
-
-    setTimeout(onResize, 0);
-
     function doDoorAnim(door) {
       playAudio('door_effect.wav');
 
@@ -211,11 +196,6 @@
         playAudio(`door_${gameId}.wav`, 0.5);
         const doorImg = door.querySelector('.doorImg');
         doorImg.src = doorImg.src.replace('door_', 'door_open_');
-
-        setTimeout(function(){
-          circle.style.backgroundColor = "black";
-          circle.style.opacity = "0";
-        }, 500);
 
         window.setTimeout(() => {
           // wait for page navigation
@@ -228,13 +208,10 @@
               if (document.visibilityState !== 'hidden')
                 return;
               document.onvisibilitychange = null;
-              zoom.classList.remove('active');
-              cssAnim.remove();
               doorImg.src = doorImg.src.replace('_open', '');
               door.classList.remove('active');
             };
           };
-          circle.style.opacity = "1";
           window.location.href = `/${gameId}/`;
         }, 1500);
       }, 1000);
