@@ -115,6 +115,10 @@ body>svg {
   min-width: 224px;
   min-height: 224px;
   cursor: pointer;
+
+  opacity: 0;
+  animation: fade-in 0.5s ease forwards;
+  animation-delay: calc(sibling-index() * 75ms + 750ms);
 }
 
 .doorImgContainer {
@@ -227,11 +231,6 @@ label {
   cursor: pointer;
   appearance: button;
   -webkit-appearance: button;
-}
-
-.fade {
-  opacity: 0;
-  transition: opacity 0.325s ease-in-out;
 }
 
 .fadeUp {
