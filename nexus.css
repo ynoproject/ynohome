@@ -112,8 +112,8 @@ body>svg {
   justify-content: space-between;
   align-items: center;
   padding: 16px 0;
-  min-width: 224px;
-  min-height: 224px;
+  width: 224px;
+  height: 224px;
   cursor: pointer;
 
   opacity: 0;
@@ -140,15 +140,8 @@ body>svg {
   margin-left: -56px;
 }
 
-.logoContainer {
-  display: flex;
-  justify-content: center;
-  width: 180px;
-  height: 60px;
-}
-
 .logo {
-  height: 100%;
+  height: 60px;
   z-index: 1;
 }
 

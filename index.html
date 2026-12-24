@@ -169,18 +169,13 @@
       doorImgContainer.append(doorImg);
       doorImgContainer.append(doorShadowImg);
 
-      const logoContainer = document.createElement('div');
-      logoContainer.classList.add('logoContainer');
-
       const logo = document.createElement('img');
       logo.classList.add('logo');
       logo.src = `images/logo_${gameId}.png`;
 
-      logoContainer.append(logo);
-
       door.append(playerCountContainer);
       door.append(doorImgContainer);
-      door.append(logoContainer);
+      door.append(logo);
 
       doorsContainer.append(door);
 
