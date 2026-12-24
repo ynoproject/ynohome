@@ -110,7 +110,6 @@
       'space'
     ];
 
-    const nexus = document.getElementById('nexus');
     const doorTemplate = document.getElementById("doorTemplate");
     const doorsContainer = document.getElementById('doors');
     const playerCountTemplate = document.getElementById("playerCountTemplate");
@@ -175,7 +174,7 @@
       door.onclick = function () {
         if (!this.classList.contains('active')) {
           door.classList.add('active');
-          doDoorAnim(nexus, door);
+	  doDoorAnim(door);
         }
       };
     }
@@ -203,45 +202,7 @@
 
     setTimeout(onResize, 0);
 
-    function doDoorAnim(nexus, door) {
-      const zoom = document.getElementById('zoom');
-      const circle = document.getElementById('circle');
-      const initialRadius = Math.max(nexus.offsetWidth, nexus.offsetHeight) * 0.75;
-      const rect = door.getBoundingClientRect();
-      const centerX = ((rect.x + door.offsetWidth / 2) / nexus.offsetWidth) * 100;
-      const centerY = ((rect.y + door.offsetHeight / 2) / nexus.offsetHeight) * 100;
-      circle.setAttribute('r', initialRadius);
-      circle.setAttribute('cx', `${centerX}%`);
-      circle.setAttribute('cy', `${centerY}%`);
-      circle.style.transformOrigin = `calc(${centerX}% + 64px) calc(${centerY}% + 8px)`;
-
-      const cssAnim = document.createElement('style');
-      cssAnim.type = 'text/css';
-      const rules = document.createTextNode(`
-        @keyframes maskAnim {
-          from {
-            fill: black;
-          }
-          to {
-            fill: white;
-          }
-        }
-
-        @keyframes zoomAnim {
-          from {
-            r: ${initialRadius};
-            transform: rotate(0deg);
-          }
-          to {
-            r: 128px;
-            transform: rotate(360deg);
-          }
-        }
-      `);
-      cssAnim.appendChild(rules);
-      document.querySelector('head').appendChild(cssAnim);
-      zoom.classList.add('active');
-
+    function doDoorAnim(door) {
       playAudio('door_effect.wav');
 
       const gameId = door.dataset.gameId;

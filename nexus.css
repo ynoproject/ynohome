@@ -13,6 +13,12 @@
   --fade-in-opacity: 0.001;
 }
 
+@property --spotlight-radius {
+    syntax: "<length>";
+    initial-value: max(120vw, 120vh);
+    inherits: false;
+}
+
 @keyframes fade-in {
   from {
     opacity: var(--fade-in-opacity);
@@ -33,6 +39,12 @@
     opacity: 1;
     transform: 0
   }
+}
+
+@keyframes spotlight-zoom {
+    to {
+        --spotlight-radius: 128px;
+    }
 }
 
 html {
@@ -120,6 +132,36 @@ body>svg {
   opacity: 0;
   animation: fade-in 0.5s ease forwards;
   animation-delay: calc(sibling-index() * 75ms + 750ms);
+}
+
+/* This is a hack.
+ * If the door has an animation that modifies the opacity it gets moved
+ * into a new stacking context, causing it to render over the spotlight, so
+ * the animation needs to be removed when the spotlight is created.
+ * If instead the door had an animation changing a CSS property, then
+ * it would no longer have that issue, but instead it doesn't fade in correctly.
+ * So the best approach without using JavaScript is this.
+ * The query could probably be optimizied, but I didn't want to add extra code
+ * to the on click handler to add a class to the doors for a cosmetic effect.
+ * The doors container is in a non-interactive component so a DOM query would
+ * need to be executed or the component would need to be moved to an island.
+ */
+body:has(.door.active) .door {
+    opacity: 1;
+    animation: none;
+}
+
+.door.active:after {
+  content: "";
+  position: absolute;
+  transform: translateY(calc(-50% + 100px));
+  width: 20000vmax;
+  height: 20000vmax;
+  z-index: 2;
+
+  background: radial-gradient(transparent var(--spotlight-radius),
+    black var(--spotlight-radius));
+  animation: 1s spotlight-zoom ease-in forwards;
 }
 
 .doorImg {
