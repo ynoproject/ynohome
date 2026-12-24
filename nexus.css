@@ -74,8 +74,12 @@ body>svg {
   display: block;
 }
 
-#logo {
+#logo,
+#eventTimeDisplay {
   animation: logo-animation 0.75s ease-in-out forwards;
+}
+
+#logo {
   display: block;
   margin: 0 auto;
   height: 130px;
@@ -131,7 +135,7 @@ body>svg {
 
   opacity: 0;
   animation: fade-in 0.5s ease forwards;
-  animation-delay: calc(sibling-index() * 75ms + 750ms);
+  animation-delay: calc(sibling-index() * 75ms + 675ms);
 }
 
 /* This is a hack.
