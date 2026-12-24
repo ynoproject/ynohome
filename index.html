@@ -11,6 +11,14 @@
 <body>
   <img id="logo" alt="YNO logo" src="images/logo_yno.png" fetchpriority="high" />
   <div id="eventTimeDisplay" class="fade fadeUp fadeSlow unselectable"></div>
+  <template id="doorTemplate">
+    <div class="door">
+      <div class="playerCountContainer"></div>
+      <img class="doorImg">
+      <img class="doorShadowImg" src="images/door_shadow.png">
+      <img class="logo">
+    </div>
+  </template>
   <div id="doors"></div>
   <div id="footerIconContainer" class="fade nopointer">
     <a href="https://ynoproject.net/discord" target="_blank" class="iconLink" title="Discord">
@@ -103,13 +111,8 @@
     ];
 
     const nexus = document.getElementById('nexus');
+    const doorTemplate = document.getElementById("doorTemplate");
     const doorsContainer = document.getElementById('doors');
-
-    setTimeout(() => {
-      document.getElementById('siteLogo').classList.add('fadeIn');
-      document.getElementById('background').classList.add('fadeIn');
-      document.getElementById('eventTimeDisplay').classList.add('fadeIn');
-    }, 0);
 
     const eventConfig = {
       targetUTC: Date.UTC(2026, 11, 27, 0, 0),
@@ -147,34 +150,11 @@
     }
 
     gameIds.forEach((gameId, g) => {
-      const door = document.createElement('div');
-      door.classList.add('door');
-      door.classList.add('fade');
+      const door = document.importNode(doorTemplate.content, true).children[0];
       door.dataset.gameId = gameId;
-
-      const playerCountContainer = document.createElement('div');
-      playerCountContainer.classList.add('playerCountContainer');
-
-      const doorImg = document.createElement('img');
-      doorImg.classList.add('doorImg');
-      doorImg.src = `images/door_${gameId}.gif`;
-
-      const doorShadowImg = document.createElement('img');
-      doorShadowImg.classList.add('doorShadowImg');
-      doorShadowImg.src = 'images/door_shadow.png';
-
-      const logo = document.createElement('img');
-      logo.classList.add('logo');
-      logo.src = `images/logo_${gameId}.png`;
-
-      door.append(playerCountContainer);
-      door.append(doorImg);
-      door.append(doorShadowImg);
-      door.append(logo);
-
-      doorsContainer.append(door);
-
-      //setTimeout(() => door.classList.add('fadeIn'), 75 * g + 750);
+      door.children[1].src = `images/door_${gameId}.gif`;
+      door.children[3].src = `images/logo_${gameId}.png`;
+      doorsContainer.appendChild(door);
     });
 
     const doors = document.querySelectorAll('.door');
@@ -188,7 +168,7 @@
 
       fetchAndUpdatePlayerCount(door.dataset.gameId, playerCountLabel);
 
-      playerCountContainer.appendChild(document.getElementsByTagName('template')[0].content.cloneNode(true));
+      playerCountContainer.appendChild(document.getElementsByTagName('template')[1].content.cloneNode(true));
       playerCountContainer.appendChild(playerCountLabel);
 
       door.onclick = function () {
