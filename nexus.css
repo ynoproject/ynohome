@@ -108,6 +108,7 @@ body>svg {
 
 .door {
   display: flex;
+  position: relative;
   flex-direction: column;
   justify-content: space-between;
   align-items: center;
@@ -121,23 +122,17 @@ body>svg {
   animation-delay: calc(sibling-index() * 75ms + 750ms);
 }
 
-.doorImgContainer {
-  width: 68px;
-  height: 120px;
-}
-
 .doorImg {
   position: relative;
-  width: 100%;
-  height: 100%;
+  min-height: 120px;
   z-index: 1;
 }
 
 .doorShadowImg {
+  position: absolute;
   width: 180px;
   height: 64px;
-  margin-top: -32px;
-  margin-left: -56px;
+  bottom: 45px;
 }
 
 .logo {

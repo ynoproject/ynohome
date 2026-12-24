@@ -155,9 +155,6 @@
       const playerCountContainer = document.createElement('div');
       playerCountContainer.classList.add('playerCountContainer');
 
-      const doorImgContainer = document.createElement('div');
-      doorImgContainer.classList.add('doorImgContainer');
-
       const doorImg = document.createElement('img');
       doorImg.classList.add('doorImg');
       doorImg.src = `images/door_${gameId}.gif`;
@@ -166,15 +163,13 @@
       doorShadowImg.classList.add('doorShadowImg');
       doorShadowImg.src = 'images/door_shadow.png';
 
-      doorImgContainer.append(doorImg);
-      doorImgContainer.append(doorShadowImg);
-
       const logo = document.createElement('img');
       logo.classList.add('logo');
       logo.src = `images/logo_${gameId}.png`;
 
       door.append(playerCountContainer);
-      door.append(doorImgContainer);
+      door.append(doorImg);
+      door.append(doorShadowImg);
       door.append(logo);
 
       doorsContainer.append(door);
